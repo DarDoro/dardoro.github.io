@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generowanie tekstu na CPU (WASM)</title>
+</head>
+<body>
+  <textarea id="prompt" rows="3" cols="50">Napisz 2 zdania o pogodzie w Szczecinie.</textarea><br />
+  <button id="run" disabled>Generuj</button>
+  <pre id="output"></pre>
+
+  <script type="module">
+    import { pipeline } from "https://jsdelivr.net";
+
+    const output = document.getElementById("output");
+    const button = document.getElementById("run");
+
+    output.textContent = "Ładowanie modelu na CPU (WASM)...";
+    const generator = await pipeline(
+      "text-generation",
+      "onnx-community/Qwen2.5-0.5B-Instruct",
+      {
+        device: "wasm",
+        dtype: "q4",
+      }
+    );
+
+    button.disabled = false;
+    output.textContent = "Gotowe.";
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      output.textContent = "Generuję na CPU...";
+
+      const messages = [
+        { role: "user", content: document.getElementById("prompt").value },
+      ];
+
+      const result = await generator(messages, {
+        max_new_tokens: 60,
+        temperature: 0.7,
+      });
+
+      output.textContent = result[0].generated_text.at(-1).content;
+      button.disabled = false;
+    });
+  </script>
+</body>
+</html>
