@@ -20,10 +20,10 @@
     output.textContent = "Ładowanie modelu na CPU (WASM)...";
     const generator = await pipeline(
       "text-generation",
-      "onnx-community/Qwen2.5-0.5B-Instruct",
+      "HuggingFaceTB/SmolLM2-135M-Instruct",
       {
         device: "wasm",
-        dtype: "q4",
+        dtype: "q4f16",
       }
     );
 
