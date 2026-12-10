@@ -10,7 +10,9 @@
   <pre id="output"></pre>
 
   <script type="module">
-    import { pipeline } from "https://esm.sh@huggingface/transformers@3.0.0";
+    const CDN = "https://esm.sh";
+    const PKG = "@huggingface/transformers@3.0.0";
+    const { pipeline } = await import(`${CDN}/${PKG}`);
 
     const output = document.getElementById("output");
     const button = document.getElementById("run");
